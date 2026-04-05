@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Interactiva | Restaurante Gourmet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #0a0a0a;
+            --color-gold: #c9a962;
+            --color-gold-light: #d4bc7c;
+            --color-cream: #f5f0e8;
+            --color-dark: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background-color: var(--color-bg);
+            color: var(--color-cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(201, 169, 98, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(201, 169, 98, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Decorative line */
+        .decorative-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+            margin: 0 auto 2rem;
+        }
+
+        .header {
+            margin-bottom: 4rem;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .header h1 span {
+            display: block;
+            color: var(--color-gold);
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--color-gold-light);
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .menu-link {
+            display: block;
+            position: relative;
+            padding: 1.5rem 2rem;
+            text-decoration: none;
+            color: var(--color-cream);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+
+        .menu-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 98, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .menu-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--color-gold);
+            transition: all 0.4s ease;
+            transform: translateX(-50%);
+        }
+
+        .menu-link:hover {
+            color: var(--color-gold);
+            border-color: rgba(201, 169, 98, 0.3);
+        }
+
+        .menu-link:hover::before {
+            transform: translateX(100%);
+        }
+
+        .menu-link:hover::after {
+            width: 60%;
+        }
+
+        .menu-link .link-subtitle {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            color: var(--color-gold-light);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Corner decorations */
+        .corner-decoration {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            border-color: var(--color-gold);
+            opacity: 0.3;
+        }
+
+        .corner-decoration.top-left {
+            top: 30px;
+            left: 30px;
+            border-top: 1px solid;
+            border-left: 1px solid;
+        }
+
+        .corner-decoration.top-right {
+            top: 30px;
+            right: 30px;
+            border-top: 1px solid;
+            border-right: 1px solid;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 30px;
+            left: 30px;
+            border-bottom: 1px solid;
+            border-left: 1px solid;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 30px;
+            right: 30px;
+            border-bottom: 1px solid;
+            border-right: 1px solid;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--color-gold-light);
+            opacity: 0.5;
+        }
+
+        .ar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            color: var(--color-gold-light);
+        }
+
+        .ar-badge svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 480px) {
+            .corner-decoration {
+                width: 40px;
+                height: 40px;
+            }
+
+            .corner-decoration.top-left,
+            .corner-decoration.top-right {
+                top: 15px;
+            }
+
+            .corner-decoration.bottom-left,
+            .corner-decoration.bottom-right {
+                bottom: 15px;
+            }
+
+            .corner-decoration.top-left,
+            .corner-decoration.bottom-left {
+                left: 15px;
+            }
+
+            .corner-decoration.top-right,
+            .corner-decoration.bottom-right {
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration top-right"></div>
+    <div class="corner-decoration bottom-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="decorative-line"></div>
+            <h1>
+                Carta
+                <span>Interactiva</span>
+            </h1>
+            <p class="subtitle">Experiencia Gastronómica en 3D</p>
+        </header>
+
+        <nav class="menu-nav">
+            <a href="comidas.html" class="menu-link">
+                Comidas
+                <span class="link-subtitle">Platos principales y entrantes</span>
+            </a>
+            <a href="bebidas.html" class="menu-link">
+                Bebidas
+                <span class="link-subtitle">Vinos, cócteles y más</span>
+            </a>
+            <a href="postres.html" class="menu-link">
+                Postres
+                <span class="link-subtitle">Dulces tentaciones</span>
+            </a>
+        </nav>
+
+        <div class="ar-badge">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            VISUALIZACIÓN EN REALIDAD AUMENTADA
+        </div>
+
+        <footer class="footer">
+            TOCA PARA EXPLORAR
+        </footer>
+    </div>
+</body>
+</html>
